@@ -21,6 +21,17 @@ public class AdministradorCartas
     private ListaCircularDoble<Carta> defensaMenorAMayor = new ListaCircularDoble<>();
     private ListaCircularDoble<Carta> defensaMayorAMenor = new ListaCircularDoble<>();
 
+    public AdministradorCartas()
+    {
+        for (int i = 0; i <= 12; i++)
+        {
+            porNivel.add(new ListaCircularDoble<>());
+        }
+        for (int i = 0; i < atributos.length; i++)
+        {
+            porAtributo.add(new ListaCircularDoble<>());
+        }
+    }
 
     public ListaCircularDoble<Carta> getTodas()
     {
@@ -41,7 +52,6 @@ public class AdministradorCartas
                 return porAtributo.get(i);
             }
         }
-
         return null;
     }
 
@@ -51,7 +61,6 @@ public class AdministradorCartas
         {
             return ataqueMenorAMayor;
         }
-
         return ataqueMayorAMenor;
     }
 
@@ -103,7 +112,6 @@ public class AdministradorCartas
                 conDefensa.add(cartas.get(i));
             }
         }
-
         ordenar(conAtaque, true);
         ordenar(conDefensa, false);
 
@@ -119,7 +127,6 @@ public class AdministradorCartas
             defensaMayorAMenor.insertaFinal(conDefensa.get(conDefensa.size() - 1 - i));
         }
     }
-
 
     private void ordenar(ArrayList<Carta> lista, boolean porAtaque)
     {
@@ -147,7 +154,6 @@ public class AdministradorCartas
 
         return c.getDefensa();
     }
-
 
     public void cargar(String nombreArchivo) throws IOException
     {
@@ -180,18 +186,9 @@ public class AdministradorCartas
                 if (campos.length >= 15)
                 {
                     Carta carta = new Carta(
-                            aEntero(campos[0]),
-                            campos[1],
-                            campos[2],
-                            campos[5],
-                            aEntero(campos[6]),
-                            aEntero(campos[7]),
-                            aEntero(campos[8]),
-                            campos[9].trim(),
-                            campos[13],
-                            campos[14]
-                    );
-
+                            aEntero(campos[0]), campos[1], campos[2], campos[5], aEntero(campos[6]),
+                            aEntero(campos[7]), aEntero(campos[8]), campos[9].trim(),
+                            campos[13], campos[14]);
                     cartas.add(carta);
                 }
             }
@@ -204,7 +201,6 @@ public class AdministradorCartas
         armarListas(cartas);
     }
 
-
     private int contarComillas(String texto)
     {
         int cantidad = 0;
@@ -216,7 +212,6 @@ public class AdministradorCartas
                 cantidad++;
             }
         }
-
         return cantidad;
     }
 
@@ -242,9 +237,7 @@ public class AdministradorCartas
 
             if (c == '"')
             {
-                if (entreComillas &&
-                        i + 1 < linea.length() &&
-                        linea.charAt(i + 1) == '"')
+                if (entreComillas && i + 1 < linea.length() && linea.charAt(i + 1) == '"')
                 {
                     campo.append('"');
                     i++;
@@ -264,11 +257,7 @@ public class AdministradorCartas
                 campo.append(c);
             }
         }
-
         campos.add(campo.toString());
-
         return campos.toArray(new String[0]);
     }
-
-
 }
