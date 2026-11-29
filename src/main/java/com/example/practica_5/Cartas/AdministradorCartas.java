@@ -2,6 +2,10 @@ package com.example.practica_5.Cartas;
 
 import com.example.practica_5.Estructuras.ListaCircularDoble;
 
+import java.io.BufferedReader;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStreamReader;
 import java.util.ArrayList;
 
 public class AdministradorCartas
@@ -143,4 +147,128 @@ public class AdministradorCartas
 
         return c.getDefensa();
     }
+
+
+    public void cargar(String nombreArchivo) throws IOException
+    {
+        BufferedReader lector = new BufferedReader(new InputStreamReader(new FileInputStream(nombreArchivo), "UTF-8"));
+
+        ArrayList<Carta> cartas = new ArrayList<>();
+
+        lector.readLine();
+
+        String linea = lector.readLine();
+
+        while (linea != null)
+        {
+            while (contarComillas(linea) % 2 != 0)
+            {
+                String siguiente = lector.readLine();
+
+                if (siguiente == null)
+                {
+                    break;
+                }
+
+                linea = linea + "\n" + siguiente;
+            }
+
+            if (!linea.trim().isEmpty())
+            {
+                String[] campos = separarLinea(linea);
+
+                if (campos.length >= 15)
+                {
+                    Carta carta = new Carta(
+                            aEntero(campos[0]),
+                            campos[1],
+                            campos[2],
+                            campos[5],
+                            aEntero(campos[6]),
+                            aEntero(campos[7]),
+                            aEntero(campos[8]),
+                            campos[9].trim(),
+                            campos[13],
+                            campos[14]
+                    );
+
+                    cartas.add(carta);
+                }
+            }
+
+            linea = lector.readLine();
+        }
+
+        lector.close();
+
+        armarListas(cartas);
+    }
+
+
+    private int contarComillas(String texto)
+    {
+        int cantidad = 0;
+
+        for (int i = 0; i < texto.length(); i++)
+        {
+            if (texto.charAt(i) == '"')
+            {
+                cantidad++;
+            }
+        }
+
+        return cantidad;
+    }
+
+    private int aEntero(String texto)
+    {
+        if (texto.trim().isEmpty())
+        {
+            return -1;
+        }
+
+        return (int) Double.parseDouble(texto.trim());
+    }
+
+    private String[] separarLinea(String linea)
+    {
+        ArrayList<String> campos = new ArrayList<>();
+        StringBuilder campo = new StringBuilder();
+        boolean entreComillas = false;
+
+        for (int i = 0; i < linea.length(); i++)
+        {
+            char c = linea.charAt(i);
+
+            if (c == '"')
+            {
+                if (entreComillas &&
+                        i + 1 < linea.length() &&
+                        linea.charAt(i + 1) == '"')
+                {
+                    campo.append('"');
+                    i++;
+                }
+                else
+                {
+                    entreComillas = !entreComillas;
+                }
+            }
+            else if (c == ',' && !entreComillas)
+            {
+                campos.add(campo.toString());
+                campo = new StringBuilder();
+            }
+            else
+            {
+                campo.append(c);
+            }
+        }
+
+        campos.add(campo.toString());
+
+        return campos.toArray(new String[0]);
+    }
+
+
 }
