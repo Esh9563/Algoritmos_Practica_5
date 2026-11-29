@@ -83,5 +83,64 @@ public class AdministradorCartas
                 }
             }
         }
+
+        ArrayList<Carta> conAtaque = new ArrayList<>();
+        ArrayList<Carta> conDefensa = new ArrayList<>();
+
+        for (int i = 0; i < cartas.size(); i++)
+        {
+            if (cartas.get(i).getAtaque() >= 0)
+            {
+                conAtaque.add(cartas.get(i));
+            }
+
+            if (cartas.get(i).getDefensa() >= 0)
+            {
+                conDefensa.add(cartas.get(i));
+            }
+        }
+
+        ordenar(conAtaque, true);
+        ordenar(conDefensa, false);
+
+        for (int i = 0; i < conAtaque.size(); i++)
+        {
+            ataqueMenorAMayor.insertaFinal(conAtaque.get(i));
+            ataqueMayorAMenor.insertaFinal(conAtaque.get(conAtaque.size() - 1 - i));
+        }
+
+        for (int i = 0; i < conDefensa.size(); i++)
+        {
+            defensaMenorAMayor.insertaFinal(conDefensa.get(i));
+            defensaMayorAMenor.insertaFinal(conDefensa.get(conDefensa.size() - 1 - i));
+        }
+    }
+
+
+    private void ordenar(ArrayList<Carta> lista, boolean porAtaque)
+    {
+        for (int i = 1; i < lista.size(); i++)
+        {
+            Carta clave = lista.get(i);
+            int j = i - 1;
+
+            while (j >= 0 && valor(lista.get(j), porAtaque) > valor(clave, porAtaque))
+            {
+                lista.set(j + 1, lista.get(j));
+                j--;
+            }
+
+            lista.set(j + 1, clave);
+        }
+    }
+
+    private int valor(Carta c, boolean porAtaque)
+    {
+        if (porAtaque)
+        {
+            return c.getAtaque();
+        }
+
+        return c.getDefensa();
     }
 }
