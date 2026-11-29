@@ -60,4 +60,28 @@ public class AdministradorCartas
 
         return defensaMayorAMenor;
     }
+
+    private void armarListas(ArrayList<Carta> cartas)
+    {
+        for (int i = 0; i < cartas.size(); i++)
+        {
+            Carta c = cartas.get(i);
+            todas.insertaFinal(c);
+
+            if (c.getNivel() >= 1 && c.getNivel() <= 12)
+            {
+                porNivel.get(c.getNivel()).insertaFinal(c);
+            }
+
+            if (!c.getAtributo().isEmpty())
+            {
+                ListaCircularDoble<Carta> lista = getPorAtributo(c.getAtributo());
+
+                if (lista != null)
+                {
+                    lista.insertaFinal(c);
+                }
+            }
+        }
+    }
 }
