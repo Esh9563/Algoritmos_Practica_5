@@ -1,6 +1,5 @@
 package com.example.practica_5.Estructuras;
 
-
 public class ListaCircularDoble <T>
 {
     private NodoDoble<T> inicio;
@@ -132,4 +131,31 @@ public class ListaCircularDoble <T>
         return actual.getAnt().getDato();
     }
 
+    public void avanzar()
+    {
+        actual = actual.getSig();
+        posicion++;
+
+        if (posicion == tamano)
+        {
+            posicion = 0;
+        }
+    }
+
+    public void retroceder()
+    {
+        actual = actual.getAnt();
+        posicion--;
+
+        if (posicion < 0)
+        {
+            posicion = tamano - 1;
+        }
+    }
+
+    public void reiniciar()
+    {
+        actual = inicio;
+        posicion = 0;
+    }
 }
