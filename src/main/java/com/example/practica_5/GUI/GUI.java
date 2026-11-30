@@ -30,6 +30,7 @@ public class GUI extends Application
     private Musica musica = new Musica("Intro.mp3");
 
     private BorderPane raiz = new BorderPane();
+    private VisorCartas visor = new VisorCartas();
     private VBox menu;
 
     private ComboBox<String> cajaNivel = new ComboBox<>();
@@ -54,7 +55,6 @@ public class GUI extends Application
 
         menu = crearMenu();
 
-        // Bocina: siempre visible abajo a la derecha
         botonSonido.setFont(Font.font(18));
         botonSonido.setDisable(!musica.estaDisponible());
         botonSonido.setOnAction(e -> {
@@ -113,6 +113,46 @@ public class GUI extends Application
         Button botonAtributo = crearBotonMenu("Mostrar cartas por atributos");
         Button botonAtaque = crearBotonMenu("Mostrar cartas por puntos de ataque");
         Button botonDefensa = crearBotonMenu("Mostrar cartas por puntos de defensas");
+
+        botonTodas.setOnAction(e -> {
+            visor.mostrarLista("Todas las cartas", administrador.getTodas(), VisorCartas.todas);
+            raiz.setCenter(visor);
+        });
+
+        botonNivel.setOnAction(e -> {
+            if (cajaNivel.getValue() == null)
+            {
+                new Alert(Alert.AlertType.INFORMATION, "Elige un nivel primero.").showAndWait();
+                return;
+            }
+
+            int nivel = Integer.parseInt(cajaNivel.getValue());
+            visor.mostrarLista("Nivel " + nivel, administrador.getPorNivel(nivel), VisorCartas.nivel);
+            raiz.setCenter(visor);
+        });
+
+        botonAtributo.setOnAction(e -> {
+            if (cajaAtributo.getValue() == null)
+            {
+                new Alert(Alert.AlertType.INFORMATION, "Elige un atributo primero.").showAndWait();
+                return;
+            }
+            String atributo = cajaAtributo.getValue();
+            visor.mostrarLista("Atributo " + atributo, administrador.getPorAtributo(atributo), VisorCartas.atributo);
+            raiz.setCenter(visor);
+        });
+
+        botonAtaque.setOnAction(e -> {
+            boolean menorAMayor = casillaAtaque.isSelected();
+            visor.mostrarLista("Puntos de ataque", administrador.getPorAtaque(menorAMayor), VisorCartas.ataque);
+            raiz.setCenter(visor);
+        });
+
+        botonDefensa.setOnAction(e -> {
+            boolean menorAMayor = casillaDefensa.isSelected();
+            visor.mostrarLista("Puntos de defensa", administrador.getPorDefensa(menorAMayor), VisorCartas.defensa);
+            raiz.setCenter(visor);
+        });
 
         GridPane cuadricula = new GridPane();
         cuadricula.setHgap(25);
