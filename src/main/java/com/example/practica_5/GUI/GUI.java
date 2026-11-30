@@ -54,6 +54,7 @@ public class GUI extends Application
         }
 
         menu = crearMenu();
+        visor.getBotonVolver().setOnAction(e -> raiz.setCenter(menu));
 
         botonSonido.setFont(Font.font(18));
         botonSonido.setDisable(!musica.estaDisponible());

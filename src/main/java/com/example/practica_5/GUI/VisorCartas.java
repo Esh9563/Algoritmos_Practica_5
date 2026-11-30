@@ -6,6 +6,7 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
@@ -81,8 +82,16 @@ public class VisorCartas extends BorderPane
         VBox cajaInferior = new VBox(6, etiquetaNombre, etiquetaDetalle, etiquetaContador, etiquetaDescripcion, cajaBotones);
         cajaInferior.setAlignment(Pos.CENTER);
         setBottom(cajaInferior);
+
+        botonAnterior.setOnAction(e -> {lista.retroceder(); actualizar();});
+
+        botonSiguiente.setOnAction(e -> {lista.avanzar();actualizar();});
     }
 
+    public Button getBotonVolver()
+    {
+        return botonVolver;
+    }
 
     public void mostrarLista(String titulo, ListaCircularDoble lista, int modo)
     {
@@ -90,5 +99,57 @@ public class VisorCartas extends BorderPane
         this.modo = modo;
         lista.reiniciar();
         etiquetaTitulo.setText(titulo);
+        actualizar();
+    }
+
+    private void mostrarImagen(ImageView vista, String url, double ancho)
+    {
+        vista.setImage(new Image(url, ancho, 0, true, true, true));
+    }
+
+    private String getDetalle(Carta c)
+    {
+        if (modo == nivel)
+        {
+            return "Nivel " + c.getNivel();
+        }
+        else if (modo == atributo)
+        {
+            return "Atributo " + c.getAtributo();
+        }
+        else if (modo == ataque)
+        {
+            return "ATK " + c.getAtaque();
+        }
+        else if (modo == defensa)
+        {
+            return "DEF " + c.getDefensa();
+        }
+
+        String texto = c.getTipo();
+        if (!c.getAtributo().isEmpty())
+        {
+            texto = texto + "  |  Atributo: " + c.getAtributo() + "  |  Nivel: " + c.getNivel() + "  |  ATK: " + c.getAtaque();
+
+            if (c.getDefensa() >= 0)
+            {
+                texto = texto + "  |  DEF: " + c.getDefensa();
+            }
+        }
+        return texto;
+    }
+
+    private void actualizar()
+    {
+        Carta actual = lista.getActual();
+        mostrarImagen(imagenAnterior, lista.getAnterior().getUrlImagenPequena(), 90);
+        mostrarImagen(imagenActual, actual.getUrlImagen(), 220);
+        mostrarImagen(imagenSiguiente, lista.getSiguiente().getUrlImagenPequena(), 90);
+
+        etiquetaNombre.setText(actual.getNombre());
+        etiquetaDetalle.setText(getDetalle(actual));
+        etiquetaContador.setText("(" + lista.getPosicion() + "/" + lista.getTamano() + ")");
+
+        etiquetaDescripcion.setText(actual.getDescripcion());
     }
 }
